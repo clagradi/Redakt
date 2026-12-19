@@ -11,7 +11,7 @@ export class ErrorBoundary extends Component<Props, State> {
   }
 
   componentDidCatch(error: Error) {
-    console.error("[Epsteiner] uncaught", error);
+    console.error("[Redakt] uncaught", error);
   }
 
   render() {

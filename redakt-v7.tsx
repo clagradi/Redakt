@@ -61,7 +61,7 @@ import type {
 } from "./redakt-types";
 import { round2 } from "./redakt-utils";
 
-export default function EpsteinerApp() {
+export default function RedaktApp() {
   const [pages, setPages] = useState<PageData[]>([]);
   const [documentName, setDocumentName] = useState("");
 
@@ -627,7 +627,7 @@ export default function EpsteinerApp() {
 
       {isMobile && !mobileBannerDismissed && (
         <div className="mobile-banner">
-          <span>This editor is built for desktop. Drawing redactions on a phone is rough — open Epsteiner on a laptop for the real experience.</span>
+          <span>This editor is built for desktop. Drawing redactions on a phone is rough — open Redakt on a laptop for the real experience.</span>
           <button className="mobile-banner-close" onClick={() => setMobileBannerDismissed(true)} aria-label="Dismiss">×</button>
         </div>
       )}

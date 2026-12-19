@@ -1,4 +1,4 @@
-# Epsteiner Launch Checklist
+# Redakt Launch Checklist
 
 ## Ready in code
 
@@ -11,7 +11,7 @@
 
 ## Before publishing
 
-- Pick a public name/domain that is not `epsteiner.com`.
+- Pick a public Redakt domain.
 - Add a real checkout URL in `redakt-constants.ts`.
 - Replace the temporary launch code before launch, or remove it once checkout is live.
 - Deploy to Vercel, Netlify, or another static host.

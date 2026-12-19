@@ -2,7 +2,7 @@ import { BILLING } from "./redakt-constants";
 import type { AccountState, BillingView } from "./redakt-types";
 import { supabase, isSupabaseConfigured, type AccountRow } from "./src/supabase";
 
-const LOCAL_FALLBACK_KEY = "epsteiner.account.v1";
+const LOCAL_FALLBACK_KEY = "redakt.account.v1";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export const isBackendConfigured = isSupabaseConfigured;

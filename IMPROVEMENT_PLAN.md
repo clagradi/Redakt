@@ -1,4 +1,4 @@
-# Epsteiner — Serious Improvement Plan
+# Redakt — Serious Improvement Plan
 
 Status: deployed on Vercel. Goal: turn it from "fun beta" into a tool people pay for and trust.
 
@@ -16,7 +16,7 @@ These directly affect whether redactions actually protect users. Today the app *
 - **Verify**: open exported PDF in Preview → Cmd+A → paste. Should yield nothing. Add an automated test.
 
 ### 2. Visible redaction badge on every exported page
-Add a thin footer "Redacted with Epsteiner — N regions" so an exported file is auditable. No PII, just count + timestamp.
+Add a thin footer "Redacted with Redakt — N regions" so an exported file is auditable. No PII, just count + timestamp.
 
 ### 3. Auto-redact preview before commit
 - **Why**: today auto-redact silently dumps regex hits onto the doc. False positives are invisible until the user finds them.

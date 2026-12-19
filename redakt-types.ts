@@ -35,7 +35,7 @@ export interface ExportOptions {
 }
 
 export interface RedactionReceipt {
-  schema: "epsteiner.receipt.v1";
+  schema: "redakt.receipt.v1";
   generatedAt: string;
   documentName: string;
   pageCount: number;

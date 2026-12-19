@@ -1,4 +1,4 @@
-# Epsteiner — Backend Setup
+# Redakt — Backend Setup
 
 The code is done. These are the only manual steps that need your hands (dashboards I can't log into for you). ~15 minutes.
 
@@ -20,7 +20,7 @@ The code is done. These are the only manual steps that need your hands (dashboar
 ## 2. Stripe product
 
 1. Stripe Dashboard → **Products** → **+ Add product**.
-   - Name: `Epsteiner Annual Pass`
+   - Name: `Redakt Annual Pass`
    - Pricing model: **Recurring**, **Yearly**, **$9.00 USD**.
 2. After creating, click the price → copy the **Price ID** (`price_...`) → this is `STRIPE_PRICE_ID`.
 3. **Developers → API keys**: copy your **Secret key** (`sk_live_...` or `sk_test_...`) → `STRIPE_SECRET_KEY`.

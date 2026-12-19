@@ -49,8 +49,8 @@ export const Header = ({
     <div className="brand">
       <div className="seal">SIC</div>
       <div>
-        <div className="brand-name">EPSTEINER</div>
-        <span className="brand-tag">Redaction Bureau (SIC Certified)</span>
+        <div className="brand-name">REDAKT</div>
+        <span className="brand-tag">Local Redaction Bureau</span>
       </div>
     </div>
     <div className="header-right">
@@ -538,7 +538,7 @@ export const AccountModal = ({ account, onClose, onRequestSignIn, onSignOut, onU
   };
 
   return (
-    <Modal title="Epsteiner Account" onClose={onClose}>
+    <Modal title="Redakt Account" onClose={onClose}>
       {account ? (
         <div className="account-box">
           <div className="account-email">{account.email}</div>
@@ -606,7 +606,7 @@ export const PaywallModal = ({
     try { await onCheckout(); } finally { setBusy(false); }
   };
   return (
-    <Modal title="Unlock Epsteiner" onClose={onClose}>
+    <Modal title="Unlock Redakt" onClose={onClose}>
       <div className="paywall">
         <div className="paywall-price">{BILLING.annualPrice}</div>
         <div className="paywall-copy">
@@ -684,7 +684,7 @@ export const LandingPage = ({ onTrySample, onPickFile, onAccountClick, onUpgrade
       <div className="hero-stamp" style={{ bottom: "15%", right: "3%", animationDelay: "-3s" }}>TOP SECRET</div>
 
       <div className="hero-pretitle">— Local PDF redaction —</div>
-      <h1 className="hero-title">EPSTEINER</h1>
+      <h1 className="hero-title">REDAKT</h1>
       <div className="hero-divider" />
       <p className="hero-sub">
         Black-bar sensitive text in any PDF in seconds. Auto-detect emails, phones, IBANs, credit cards.
@@ -793,7 +793,7 @@ export const LandingPage = ({ onTrySample, onPickFile, onAccountClick, onUpgrade
     </div>
 
     <div className="footer">
-      <div className="footer-text">EPSTEINER · Files stay in your browser · Stripe billing</div>
+      <div className="footer-text">REDAKT · Files stay in your browser · Stripe billing</div>
     </div>
   </div>
 );

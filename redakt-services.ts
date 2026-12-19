@@ -289,7 +289,7 @@ export async function exportRedactedPdf(
     doc.setFontSize(8);
     doc.setTextColor(120, 120, 120);
     doc.text(
-      `Redacted with Epsteiner — ${totalRedactions} region${totalRedactions === 1 ? "" : "s"} · page ${pi + 1}/${pages.length} · ${exportedAt}`,
+      `Redacted with Redakt — ${totalRedactions} region${totalRedactions === 1 ? "" : "s"} · page ${pi + 1}/${pages.length} · ${exportedAt}`,
       page.width / 2,
       page.height - 10,
       { align: "center" },
@@ -322,7 +322,7 @@ export async function exportRedactedPdf(
   });
 
   const receipt: RedactionReceipt = {
-    schema: "epsteiner.receipt.v1",
+    schema: "redakt.receipt.v1",
     generatedAt: new Date().toISOString(),
     documentName: safeName,
     pageCount: pages.length,

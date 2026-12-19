@@ -1,8 +1,6 @@
-# Redakt — Serious Improvement Plan
+# Redakt — Original improvement plan
 
-Status: deployed on Vercel. Goal: turn it from "fun beta" into a tool people pay for and trust.
-
-Each item: **Why → What → Where**. Ordered by impact / effort.
+This file preserves the original proposals and references to earlier code. The current [README](README.md) describes the shipped editor, the PDF export path and remaining limits. The review dialog, flattened export, optional receipt and browser checks are now implemented.
 
 ---
 

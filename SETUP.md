@@ -1,6 +1,6 @@
 # Redakt — Backend Setup
 
-The code is done. These are the only manual steps that need your hands (dashboards I can't log into for you). ~15 minutes.
+The editor and browser tests can run without a backend. The following settings enable email sign-in, shared export counts and subscriptions. Use a separate test environment for payment checks.
 
 ---
 
@@ -54,7 +54,7 @@ Then **Deployments → Redeploy** the latest commit (env var changes only take e
 
 ## How to verify it works
 
-1. Open the deployed URL.
+1. Open a test deployment configured with Stripe test keys and a test webhook.
 2. Click **Sign in** → enter your email → click the link in your inbox.
 3. You're back on the site, signed in (top-right shows your email, "3 free exports left").
 4. Try to export 3 PDFs. The 4th should pop the paywall.
@@ -71,14 +71,14 @@ If step 4–6 fail, check **Stripe Dashboard → Developers → Webhooks → you
 Create `.env.local` at repo root with the same vars (see `.env.example`). Then:
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-For testing the Stripe webhook locally, use the Stripe CLI:
+For webhook testing, run the Vercel functions locally and forward events to their listening port. For example, with the functions on port 3000 use
 
 ```bash
-stripe listen --forward-to localhost:5173/api/stripe-webhook
+stripe listen --forward-to localhost:3000/api/stripe-webhook
 ```
 
-If `VITE_SUPABASE_URL` is unset the app falls back to localStorage-only mode (the old behaviour), so the UI doesn't break before you've finished setup.
+If the Supabase URL or anonymous key is missing, the app uses local browser storage for a demo account. Paid checkout is unavailable in that mode.

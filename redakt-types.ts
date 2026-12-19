@@ -1,5 +1,6 @@
 export interface TextItem {
   text: string;
+  lineId?: number;
   x: number;
   y: number;
   w: number;
@@ -10,6 +11,8 @@ export interface PageData {
   dataUrl: string;
   width: number;
   height: number;
+  widthPt?: number;
+  heightPt?: number;
   textItems: TextItem[];
 }
 
@@ -81,21 +84,6 @@ export interface Point2D {
 export type SmartSelectionKey = `${number}:${number}`;
 
 export interface ToolModeConfig {
-  activeClass: string;
   buttonLabel: string;
-  indicatorColor: string;
-  indicatorLabel: string;
   shortcut: string;
-}
-
-export interface LandingFeature {
-  icon: string;
-  title: string;
-  description: string;
-}
-
-export interface WorkflowStep {
-  number: string;
-  title: string;
-  description: string;
 }

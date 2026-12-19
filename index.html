@@ -3,23 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/redakt.svg" />
     <title>Redakt — In-browser PDF redaction</title>
-    <meta name="description" content="Redact PDFs in your browser. Files never leave your device. Free for 3 exports per month." />
+    <meta name="description" content="Redact PDFs in your browser. Files never leave your device. Free accounts include 3 exports per month." />
     <meta name="robots" content="index,follow" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Redakt — In-browser PDF redaction" />
     <meta property="og:description" content="Redact PDFs locally. Zero uploads. Auto-detect emails, phones, IBAN, SSN, credit cards, and more." />
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="Redakt — In-browser PDF redaction" />
     <meta name="twitter:description" content="Redact PDFs locally. Zero uploads." />
-    <meta name="theme-color" content="#0c0c0c" />
+    <meta name="theme-color" content="#f4f2eb" />
   </head>
   <body>
-    <script>
-      if (location.protocol === "file:") {
-        location.href = "http://127.0.0.1:4173/";
-      }
-    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

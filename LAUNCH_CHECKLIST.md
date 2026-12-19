@@ -1,25 +1,16 @@
-# Redakt Launch Checklist
+# Redakt release checklist
 
-## Ready in code
+## Before merging
 
-- App runs as a client-side Vite app.
-- PDF parsing, redaction, export, account state, and free export limits work in-browser.
-- Auto-redaction is local pattern detection, not an external AI call.
-- Free plan is set to 3 PDF exports per month.
-- Annual pass is set to $9/year.
-- Checkout link is configurable in `BILLING.checkoutUrl`.
+- Run `npm ci`, install Chromium and run `npm run check` without live account variables.
+- Inspect the desktop and phone layouts in `output/playwright/`.
+- Require a passing CI run on the pull request. Confirm any attached deployment preview builds successfully.
 
-## Before publishing
+## After deployment
 
-- Pick a public Redakt domain.
-- Add a real checkout URL in `redakt-constants.ts`.
-- Replace the temporary launch code before launch, or remove it once checkout is live.
-- Deploy to Vercel, Netlify, or another static host.
-- Add a short privacy note: files stay in the browser; local account state is stored in `localStorage`.
-- Test upload, redact, export, free limit, and annual unlock on the deployed URL.
+- Confirm the production alias serves the merged commit. Open the fictional sample, review its suggestions and check that the PDF worker loads from the app’s origin.
+- Verify that the sign-in dialog describes the configured account mode. A public paid deployment needs the Supabase and Stripe configuration in [SETUP.md](SETUP.md).
+- In an isolated test environment, check magic link sign-in, three free exports, the upgrade prompt and the annual subscription lifecycle using test credentials only.
+- Review a downloaded copy at high zoom. Check the receipt against that exact file, then confirm the optional password is required.
 
-## Nice to have after launch
-
-- Basic analytics for landing visits, sample clicks, PDF uploads, account creation, and checkout clicks.
-- A lightweight refund/contact email.
-- A proper server-side account/payment check if the experiment gets traction.
+Use synthetic documents for verification. Keep real documents, receipts, sign-in links and billing secrets out of screenshots and logs.

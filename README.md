@@ -1,6 +1,8 @@
 # Redakt
 
-Review a PDF, cover private details and download a flattened copy. Choose **Try the sample PDF** to work through a fictional two-page collaborator record without opening your own files.
+**[Try Redakt in your browser](https://redakt-delta.vercel.app/)**
+
+Open a PDF, cover private details and download a flattened copy. To explore the editor without using your own files, choose **Try the sample PDF**.
 
 ![Redakt and the sample collaborator record with names and contact details covered](docs/redakt.png)
 

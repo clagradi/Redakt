@@ -1,22 +1,10 @@
+import { wordToBox } from "./src/regions";
 import type { CSSProperties } from "react";
 import type { PageData, TextItem, Point2D, RedactionBox, SmartSelectionKey } from "./redakt-types";
-import { WORD_PADDING } from "./redakt-constants";
 
-export const clamp = (n: number, min: number, max: number): number =>
-  Math.max(min, Math.min(max, n));
+export const clamp = (n: number, min: number, max: number): number => Math.max(min, Math.min(max, n));
 
 export const round2 = (n: number): number => Math.round(n * 100) / 100;
-
-export const loadExternalScript = (src: string): Promise<void> => {
-  return new Promise((resolve, reject) => {
-    if (document.querySelector(`script[src="${src}"]`)) return resolve();
-    const tag = document.createElement("script");
-    tag.src = src;
-    tag.onload = () => resolve();
-    tag.onerror = () => reject(new Error(`Failed to load script: ${src}`));
-    document.head.appendChild(tag);
-  });
-};
 
 export const clientToCanvas = (
   clientX: number,
@@ -26,75 +14,29 @@ export const clientToCanvas = (
 ): Point2D => {
   const rect = containerEl.getBoundingClientRect();
   return {
-    x: (clientX - rect.left) * (page.width / rect.width),
-    y: (clientY - rect.top) * (page.height / rect.height),
+    x: clamp((clientX - rect.left) * (page.width / rect.width), 0, page.width),
+    y: clamp((clientY - rect.top) * (page.height / rect.height), 0, page.height),
   };
 };
 
 export const findWordIndexAt = (point: Point2D, items: TextItem[]): number => {
   for (let i = 0; i < items.length; i++) {
     const it = items[i];
-    if (point.x >= it.x && point.x <= it.x + it.w &&
-        point.y >= it.y && point.y <= it.y + it.h) {
+    if (point.x >= it.x && point.x <= it.x + it.w && point.y >= it.y && point.y <= it.y + it.h) {
       return i;
     }
   }
   return -1;
 };
 
-export const wordToBox = (pageIdx: number, item: TextItem): RedactionBox => ({
-  pageIdx,
-  x: item.x - WORD_PADDING,
-  y: item.y - WORD_PADDING,
-  w: item.w + WORD_PADDING * 2,
-  h: item.h + WORD_PADDING * 2,
-});
+export { wordToBox };
 
-export type SearchOptions = { wholeWord?: boolean; caseSensitive?: boolean };
-
-export const matchTextAcrossPages = (
-  pages: PageData[],
-  term: string,
-  opts: SearchOptions = {},
-): RedactionBox[] => {
-  const trimmed = term.trim();
-  return trimmed ? matchTermsAcrossPages(pages, [trimmed], opts) : [];
-};
-
-export const matchTermsAcrossPages = (
-  pages: PageData[],
-  terms: string[],
-  opts: SearchOptions = {},
-): RedactionBox[] => {
-  const wholeWord = !!opts.wholeWord;
-  const ci = !opts.caseSensitive;
-  const needles = terms.map((t) => (ci ? t.trim().toLowerCase() : t.trim())).filter(Boolean);
-  const out: RedactionBox[] = [];
-  if (needles.length === 0) return out;
-
-  const stripPunct = (s: string) => s.replace(/^[^\w]+|[^\w]+$/g, "");
-  pages.forEach((p, pi) => {
-    p.textItems.forEach((it) => {
-      const haystack = ci ? it.text.toLowerCase() : it.text;
-      const hay = wholeWord ? stripPunct(haystack) : haystack;
-      for (const needle of needles) {
-        const matches = wholeWord ? hay === needle : haystack.includes(needle);
-        if (matches) {
-          out.push(wordToBox(pi, it));
-          break;
-        }
-      }
-    });
-  });
-  return out;
-};
+export { matchTextAcrossPages, matchTermsAcrossPages, type SearchOptions } from "./src/search";
 
 export const toSmartSelectionKey = (pageIdx: number, wordIdx: number): SmartSelectionKey =>
   `${pageIdx}:${wordIdx}`;
 
-export const parseSmartSelectionKey = (
-  key: SmartSelectionKey,
-): [pageIdx: number, wordIdx: number] | null => {
+export const parseSmartSelectionKey = (key: SmartSelectionKey): [pageIdx: number, wordIdx: number] | null => {
   const parts = key.split(":");
   if (parts.length !== 2) return null;
 

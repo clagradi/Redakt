@@ -2,7 +2,7 @@ import { BILLING } from "./redakt-constants";
 import type { AccountState, BillingView } from "./redakt-types";
 import { supabase, isSupabaseConfigured, type AccountRow } from "./src/supabase";
 
-const LOCAL_FALLBACK_KEY = "epsteiner.account.v1";
+const LOCAL_FALLBACK_KEY = "redakt.account.v1";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export const isBackendConfigured = isSupabaseConfigured;
@@ -101,11 +101,29 @@ export async function fetchCurrentAccount(): Promise<AccountState | null> {
 
 export function onAccountChange(cb: (account: AccountState | null) => void): () => void {
   if (!supabase) return () => {};
-  const { data } = supabase.auth.onAuthStateChange(async (_event, _session) => {
-    const acc = await fetchCurrentAccount();
-    cb(acc);
+  // Keep the auth callback synchronous. Querying the session inside the callback
+  // can wait for the same lock that the callback is holding.
+  let pending: ReturnType<typeof setTimeout> | undefined;
+  let revision = 0;
+  const { data } = supabase.auth.onAuthStateChange((_event, session) => {
+    const current = ++revision;
+    clearTimeout(pending);
+    if (!session) {
+      cb(null);
+      return;
+    }
+    pending = setTimeout(() => {
+      void fetchCurrentAccount().then(
+        account => { if (current === revision) cb(account); },
+        () => { if (current === revision) cb(null); },
+      );
+    }, 0);
   });
-  return () => data.subscription.unsubscribe();
+  return () => {
+    revision++;
+    clearTimeout(pending);
+    data.subscription.unsubscribe();
+  };
 }
 
 // ─────────────────────────────────────────────────────────────────────────────

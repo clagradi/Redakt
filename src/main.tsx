@@ -1,6 +1,7 @@
+import "./styles.css";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import EpsteinerApp from "../redakt-v7";
+import RedaktApp from "../redakt-v7";
 import { ErrorBoundary } from "./ErrorBoundary";
 
 const root = document.getElementById("root");
@@ -11,7 +12,7 @@ if (!root) {
 createRoot(root).render(
   <StrictMode>
     <ErrorBoundary>
-      <EpsteinerApp />
+      <RedaktApp />
     </ErrorBoundary>
   </StrictMode>,
 );

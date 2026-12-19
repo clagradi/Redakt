@@ -1,6 +1,6 @@
 import type { VercelRequest } from "@vercel/node";
 
-const fallbackOrigin = "https://epsteiner.vercel.app";
+const fallbackOrigin = "https://redakt.vercel.app";
 
 const cleanOrigin = (value: string | undefined): string | null => {
   if (!value) return null;
